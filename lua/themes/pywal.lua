@@ -9,6 +9,7 @@ pcall(function()
   if handle then
     colors = vim.json.decode(handle:read("*a"))
     handle:close()
+    return nil
   end
 end)
 
