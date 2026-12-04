@@ -1,7 +1,10 @@
 require("telescope").setup {
   defaults = {
     layout_strategy = "horizontal",
-    layout_config = { prompt_position = "bottom" },
+    layout_config = {
+      prompt_position = "top",
+      preview_width = 0.55,
+    },
     sorting_strategy = "ascending",
     winblend = 0,
   },
