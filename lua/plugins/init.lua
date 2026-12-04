@@ -25,7 +25,13 @@ return {
   -- Diffview: Single and multi-tab diff and merge tool for Git
   {
     "sindrets/diffview.nvim",
-    lazy = false,
+    cmd = {
+      "DiffviewOpen",
+      "DiffviewClose",
+      "DiffviewToggleFiles",
+      "DiffviewFocusFiles",
+      "DiffviewFileHistory",
+    },
   },
 
   -- Tokyo Night: Clean, aesthetic dark theme celebrating downtown Tokyo
