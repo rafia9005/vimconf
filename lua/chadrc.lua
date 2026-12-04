@@ -11,8 +11,7 @@ M.ui = {
     enabled = false,
   },
   statusline = {
-    theme = "vscode",
-    separator_style = "round",
+    enabled = false,
   },
 }
 
