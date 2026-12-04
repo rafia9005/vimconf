@@ -95,14 +95,11 @@ return {
     end,
   },
 
-  -- Bufferline: Snazzy buffer and tab line (currently disabled)
-  -- {
-  --   "akinsho/bufferline.nvim",
-  --   event = "BufReadPre",
-  --   config = function()
-  --     require "configs.bufferline"
-  --   end,
-  -- },
+  -- Disable NvChad's built-in nvim-tree in favor of neo-tree
+  {
+    "nvim-tree/nvim-tree.lua",
+    enabled = false,
+  },
 
   -- Lualine: Blazing fast and easy to configure statusline
   {
@@ -126,12 +123,6 @@ return {
     ft = "blade",
   },
 
-  -- Nightfox: Highly customizable colorschemes with multiple palettes
-  {
-    "EdenEast/nightfox.nvim",
-    opts = require "configs.nightfox",
-  },
-
   -- Ipynb: Jupyter Notebook (.ipynb) renderer and integration
   {
     "ajbucci/ipynb.nvim",
@@ -142,48 +133,28 @@ return {
     opts = require "configs.ipynb_nvim",
   },
 
-  -- Whisk: Smooth scrolling and smooth cursor physics animations
-  {
-    "josstei/whisk.nvim",
-    event = "VeryLazy",
-    opts = {
-      cursor = {
-        duration = 150,
-        easing = "ease-out",
-        enabled = true,
-      },
-      scroll = {
-        duration = 200,
-        easing = "ease-in-out",
-        enabled = true,
-      },
-      keymaps = {
-        cursor = true,
-        scroll = true,
-      },
-      performance = {
-        enabled = false,
-        disable_syntax_during_scroll = true,
-        ignore_events = { "WinScrolled", "CursorMoved", "CursorMovedI" },
-        reduce_frame_rate = false,
-        frame_rate_threshold = 60,
-        auto_enable_on_large_files = true,
-        large_file_threshold = 5000,
-      },
-    },
-  },
-
-  -- Indent Blankline & Rainbowline: Visual indent guides with Tokyo Night rainbow coloring
+  -- Indent Blankline: Subtle Tokyo Night indent guides
   {
     "lukas-reineke/indent-blankline.nvim",
     event = { "BufReadPost", "BufNewFile" },
-    dependencies = {
-      "TheGLander/indent-rainbowline.nvim",
-    },
     config = function()
       require "configs.indent_blankline"
     end,
   },
+
+  -- Noice: Floating cmdline, clean UI messages, and notifications
+  {
+    "folke/noice.nvim",
+    event = "VeryLazy",
+    dependencies = {
+      "MunifTanjim/nui.nvim",
+      "rcarriga/nvim-notify",
+    },
+    config = function()
+      require "configs.noice"
+    end,
+  },
+
   -- Render Markdown: Plugin to improve viewing Markdown files directly in Neovim
   {
     "MeanderingProgrammer/render-markdown.nvim",
@@ -191,10 +162,14 @@ return {
     ft = { "markdown" },
     opts = require "configs.render_markdown",
   },
+
   -- Smear Cursor: Smooth animated smear/motion trail on cursor movement
   {
     "sphamba/smear-cursor.nvim",
     opts = {
+      stiffness = 0.8,
+      trailing_stiffness = 0.5,
+      distance_stop_animating = 0.5,
       smear_between_buffers = true,
       smear_between_neighbor_lines = true,
       scroll_buffer_space = true,
